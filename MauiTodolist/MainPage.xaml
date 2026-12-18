@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiTodolist.MainPage"
+             Title="Лист задач"
+             BackgroundColor="#F5F5F5">
+    
+    <Grid RowDefinitions="Auto,*" Padding="16" RowSpacing="12">
+
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="10">
+            <Entry x:Name="TitleEntry"
+                   Placeholder="Заголовок задачи"
+                   BackgroundColor="White"
+                   TextColor="Black"/>
+
+            <Button Grid.Column="1"
+                    Text="+"
+                    FontSize="26"
+                    WidthRequest="50"
+                    HeightRequest="50"
+                    CornerRadius="25"
+                    BackgroundColor="#E0E0E0"
+                    TextColor="Black"
+                    Clicked="OnAddClicked"/>
+        </Grid>
+
+        <CollectionView x:Name="TasksList" Grid.Row="1">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10" Padding="0,8">
+
+                        <CheckBox Grid.Column="0"
+                                  IsChecked="{Binding IsDone}"
+                                  CheckedChanged="OnCheckedChanged"
+                                  VerticalOptions="Center"/>
+
+                        <Label Grid.Column="1"
+                               Text="{Binding Title}"
+                               VerticalOptions="Center"
+                               FontSize="16"
+                               TextColor="Black"/>
+
+                        <Button Grid.Column="2"
+                                Text="🗑"
+                                FontSize="20"
+                                BackgroundColor="Transparent"
+                                TextColor="Black"
+                                Clicked="OnDeleteClicked"/>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+</ContentPage>
