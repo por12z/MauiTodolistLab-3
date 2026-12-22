@@ -4,11 +4,12 @@
              x:Class="MauiTodolist.MainPage"
              Title="Лист задач"
              BackgroundColor="#F5F5F5">
-    
+
     <Grid RowDefinitions="Auto,*" Padding="16" RowSpacing="12">
 
         <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="10">
-            <Entry x:Name="TitleEntry"
+            <Entry Grid.Column="0"
+                   Text="{Binding NewTitle}"
                    Placeholder="Заголовок задачи"
                    BackgroundColor="White"
                    TextColor="Black"/>
@@ -21,17 +22,16 @@
                     CornerRadius="25"
                     BackgroundColor="#E0E0E0"
                     TextColor="Black"
-                    Clicked="OnAddClicked"/>
+                    Command="{Binding AddCommand}"/>
         </Grid>
 
-        <CollectionView x:Name="TasksList" Grid.Row="1">
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Items}">
             <CollectionView.ItemTemplate>
                 <DataTemplate>
                     <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10" Padding="0,8">
 
                         <CheckBox Grid.Column="0"
                                   IsChecked="{Binding IsDone}"
-                                  CheckedChanged="OnCheckedChanged"
                                   VerticalOptions="Center"/>
 
                         <Label Grid.Column="1"
@@ -45,7 +45,7 @@
                                 FontSize="20"
                                 BackgroundColor="Transparent"
                                 TextColor="Black"
-                                Clicked="OnDeleteClicked"/>
+                                Command="{Binding DeleteCommand}"/>
                     </Grid>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
